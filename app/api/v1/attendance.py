@@ -2,19 +2,28 @@ from datetime import date
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, Query, status
+from fastapi.security import HTTPAuthorizationCredentials
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.database import get_db
 from app.core.enum import AttendanceStatus
 from app.core.response import ApiResponse, success_response
-from app.core.security import TokenPayload, get_current_token, require_permission
+from app.core.security import (
+    TokenPayload,
+    bearer_scheme,
+    get_current_token,
+    require_permission,
+)
 from app.domain.attendance.schema import (
     AttendanceCheckInRequest,
     AttendanceCheckOutRequest,
     AttendanceCreateRequest,
     AttendanceResponse,
     AttendanceUpdateRequest,
+    MyAttendanceCheckInRequest,
+    MyAttendanceCheckOutRequest,
 )
+from app.modules.core_client import CoreServiceClient
 from app.modules.organization import get_company_code
 from app.repositories.attendance_repository import AttendanceRepository
 from app.repositories.employee_work_schedule_repository import (
@@ -90,6 +99,89 @@ async def check_out_attendance(
 ) -> ApiResponse[AttendanceResponse]:
     attendance = await service.check_out(
         payload,
+        company_code=company_code,
+    )
+    return success_response(
+        data=attendance,
+        message="Checked out successfully.",
+    )
+
+
+@router.get(
+    "/me",
+    response_model=ApiResponse[list[AttendanceResponse]],
+)
+async def list_my_attendances(
+    skip: int = Query(default=0, ge=0),
+    limit: int = Query(default=100, ge=1, le=500),
+    status_filter: AttendanceStatus | None = Query(default=None, alias="status"),
+    date_from: date | None = Query(default=None),
+    date_to: date | None = Query(default=None),
+    _: TokenPayload = Depends(get_current_token),
+    credentials: HTTPAuthorizationCredentials = Depends(bearer_scheme),
+    company_code: str | None = Depends(get_company_code),
+    service: AttendanceService = Depends(get_attendance_service),
+) -> ApiResponse[list[AttendanceResponse]]:
+    employee_id = await CoreServiceClient().get_my_employee_id(credentials.credentials)
+    attendances = await service.list_attendances(
+        skip=skip,
+        limit=limit,
+        employee_id=employee_id,
+        status=status_filter,
+        date_from=date_from,
+        date_to=date_to,
+        company_code=company_code,
+    )
+    return success_response(
+        data=attendances,
+        message="My attendances retrieved successfully.",
+    )
+
+
+@router.post(
+    "/me/check-in",
+    response_model=ApiResponse[AttendanceResponse],
+    status_code=status.HTTP_201_CREATED,
+)
+async def my_check_in(
+    payload: MyAttendanceCheckInRequest,
+    token: TokenPayload = Depends(get_current_token),
+    credentials: HTTPAuthorizationCredentials = Depends(bearer_scheme),
+    company_code: str | None = Depends(get_company_code),
+    service: AttendanceService = Depends(get_attendance_service),
+) -> ApiResponse[AttendanceResponse]:
+    employee_id = await CoreServiceClient().get_my_employee_id(credentials.credentials)
+    attendance = await service.check_in(
+        AttendanceCheckInRequest(
+            employee_id=employee_id,
+            **payload.model_dump(),
+        ),
+        create_by=token.sub,
+        company_code=company_code,
+    )
+    return success_response(
+        data=attendance,
+        message="Checked in successfully.",
+    )
+
+
+@router.post(
+    "/me/check-out",
+    response_model=ApiResponse[AttendanceResponse],
+)
+async def my_check_out(
+    payload: MyAttendanceCheckOutRequest,
+    _: TokenPayload = Depends(get_current_token),
+    credentials: HTTPAuthorizationCredentials = Depends(bearer_scheme),
+    company_code: str | None = Depends(get_company_code),
+    service: AttendanceService = Depends(get_attendance_service),
+) -> ApiResponse[AttendanceResponse]:
+    employee_id = await CoreServiceClient().get_my_employee_id(credentials.credentials)
+    attendance = await service.check_out(
+        AttendanceCheckOutRequest(
+            employee_id=employee_id,
+            **payload.model_dump(),
+        ),
         company_code=company_code,
     )
     return success_response(
