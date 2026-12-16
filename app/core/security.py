@@ -37,6 +37,12 @@ def decode_access_token(token: str) -> TokenPayload:
             algorithms=[settings.JWT_ALGORITHM],
         )
         payload = TokenPayload(**raw_payload)
+    except jwt.ExpiredSignatureError:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Access token has expired.",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
     except (jwt.PyJWTError, ValueError):
         raise credentials_exception
 
