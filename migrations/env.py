@@ -13,14 +13,14 @@ if config.config_file_name is not None:
 
 from app.core.config import settings  # noqa: E402
 from app.core.database import Base  # noqa: E402
-import app.domain  # noqa: F401, E402
+import app.domain.work_schedule.model  # noqa: F401, E402
 
 db_url = os.environ.get("DATABASE_URL") or settings.DATABASE_URL
 if db_url.startswith("postgres://"):
     db_url = db_url.replace("postgres://", "postgresql+asyncpg://", 1)
 elif db_url.startswith("postgresql://"):
     db_url = db_url.replace("postgresql://", "postgresql+asyncpg://", 1)
-config.set_main_option("sqlalchemy.url", db_url)
+config.set_main_option("sqlalchemy.url", db_url.replace("%", "%%"))
 
 target_metadata = Base.metadata
 
