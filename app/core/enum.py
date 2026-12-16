@@ -25,3 +25,12 @@ class AttendanceStatus(str, enum.Enum):
     HALF_DAY = "half_day"
     ON_LEAVE = "on_leave"
     HOLIDAY = "holiday"
+
+
+class CheckInSource(str, enum.Enum):
+    """Source/channel used for attendance check-in or check-out."""
+
+    WEB = "web"
+    MOBILE = "mobile"
+    BIOMETRIC = "biometric"
+    MANUAL = "manual"
