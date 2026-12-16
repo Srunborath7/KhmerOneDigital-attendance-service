@@ -6,11 +6,11 @@ from app.core.security import TokenPayload, get_current_token
 
 def get_company_code(
     token: TokenPayload = Depends(get_current_token),
-    tenant_code: str | None = Header(default=None, alias="tenant-code"),
+    company_code: str | None = Header(default=None, alias="company_code"),
 ) -> str | None:
     """Return company_code from tenant-code header (for super_admin) or JWT claims."""
-    if token.role == AccountRole.SUPER_ADMIN and tenant_code:
-        return tenant_code
+    if token.role == AccountRole.SUPER_ADMIN and company_code:
+        return company_code
     return token.company_code
 
 
