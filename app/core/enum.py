@@ -34,3 +34,11 @@ class CheckInSource(str, enum.Enum):
     MOBILE = "mobile"
     BIOMETRIC = "biometric"
     MANUAL = "manual"
+
+
+class HolidayType(str, enum.Enum):
+    """Holiday classification types."""
+
+    PUBLIC = "public"
+    COMPANY = "company"
+    REGIONAL = "regional"
