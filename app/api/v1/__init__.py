@@ -1,9 +1,10 @@
 from fastapi import APIRouter
 
-from app.api.v1 import employee_work_schedule, work_schedule
+from app.api.v1 import attendance, employee_work_schedule, work_schedule
 
 router = APIRouter(prefix="/api/v1")
 router.include_router(work_schedule.router)
 router.include_router(employee_work_schedule.router)
+router.include_router(attendance.router)
 
-__all__ = ["router", "work_schedule", "employee_work_schedule"]
+__all__ = ["router", "work_schedule", "employee_work_schedule", "attendance"]
