@@ -31,6 +31,28 @@ class AttendanceCheckOutRequest(BaseModel):
     note: str | None = Field(default=None, max_length=255)
 
 
+class MyAttendanceCheckInRequest(BaseModel):
+    """Self-service payload for the authenticated user's check-in."""
+
+    attendance_date: date | None = None
+    check_in_at: datetime | None = None
+    source: CheckInSource = CheckInSource.WEB
+    latitude: float | None = Field(default=None, ge=-90, le=90)
+    longitude: float | None = Field(default=None, ge=-180, le=180)
+    note: str | None = Field(default=None, max_length=255)
+
+
+class MyAttendanceCheckOutRequest(BaseModel):
+    """Self-service payload for the authenticated user's check-out."""
+
+    attendance_date: date | None = None
+    check_out_at: datetime | None = None
+    source: CheckInSource = CheckInSource.WEB
+    latitude: float | None = Field(default=None, ge=-90, le=90)
+    longitude: float | None = Field(default=None, ge=-180, le=180)
+    note: str | None = Field(default=None, max_length=255)
+
+
 class AttendanceCreateRequest(BaseModel):
     """Admin/manual payload for creating an attendance record."""
 

@@ -11,6 +11,7 @@ class Settings(BaseSettings):
     APP_NAME: str = "KhmerOneDigital Attendance Service"
     DATABASE_URL: str
     AUTH_SERVICE_URL: str = "http://127.0.0.1:8011"
+    CORE_SERVICE_URL: str = "http://127.0.0.1:8011"
 
     JWT_SECRET_KEY: str = "change-me-in-production-use-a-long-random-secret"
     JWT_ALGORITHM: str = "HS256"
