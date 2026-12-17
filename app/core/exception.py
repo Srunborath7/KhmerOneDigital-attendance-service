@@ -2,6 +2,8 @@ from typing import Any
 
 from fastapi import HTTPException, status
 
+from app.core.lib.translate import translate_message
+
 
 class AppException(HTTPException):
     """Base application HTTP exception."""
@@ -12,7 +14,8 @@ class AppException(HTTPException):
         detail: Any = "An unexpected error occurred.",
         headers: dict[str, str] | None = None,
     ) -> None:
-        super().__init__(status_code=status_code, detail=detail, headers=headers)
+        translated_detail = translate_message(detail) if isinstance(detail, str) else detail
+        super().__init__(status_code=status_code, detail=translated_detail, headers=headers)
 
 
 class BadRequestException(AppException):
