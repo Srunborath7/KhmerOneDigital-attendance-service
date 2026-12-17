@@ -16,6 +16,7 @@ from app.repositories.attendance_repository import AttendanceRepository
 from app.repositories.employee_work_schedule_repository import (
     EmployeeWorkScheduleRepository,
 )
+from app.repositories.holiday_calendar_repository import HolidayCalendarRepository
 from app.repositories.work_schedule_repository import WorkScheduleRepository
 from app.services.base.base_service import BaseService
 
@@ -28,10 +29,12 @@ class AttendanceService(BaseService[Attendance, AttendanceRepository]):
         repo: AttendanceRepository,
         employee_schedule_repo: EmployeeWorkScheduleRepository | None = None,
         work_schedule_repo: WorkScheduleRepository | None = None,
+        holiday_repo: HolidayCalendarRepository | None = None,
     ) -> None:
         super().__init__(repo, entity_name="Attendance")
         self.employee_schedule_repo = employee_schedule_repo
         self.work_schedule_repo = work_schedule_repo
+        self.holiday_repo = holiday_repo
 
     @staticmethod
     def _ensure_aware(dt: datetime) -> datetime:
@@ -129,9 +132,18 @@ class AttendanceService(BaseService[Attendance, AttendanceRepository]):
         if existing is not None:
             raise ConflictException("Employee has already checked in for this date.")
 
-        status_val = AttendanceStatus.PRESENT
+        holiday = (
+            await self.holiday_repo.get_for_date(
+                target_date=attendance_date,
+                company_code=company_code,
+            )
+            if self.holiday_repo is not None
+            else None
+        )
+
+        status_val = AttendanceStatus.HOLIDAY if holiday is not None else AttendanceStatus.PRESENT
         late_minutes = 0
-        if schedule is not None and not schedule.is_flexible:
+        if holiday is None and schedule is not None and not schedule.is_flexible:
             scheduled_start = datetime.combine(
                 attendance_date,
                 schedule.start_time,

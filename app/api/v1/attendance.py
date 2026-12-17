@@ -29,6 +29,7 @@ from app.repositories.attendance_repository import AttendanceRepository
 from app.repositories.employee_work_schedule_repository import (
     EmployeeWorkScheduleRepository,
 )
+from app.repositories.holiday_calendar_repository import HolidayCalendarRepository
 from app.repositories.work_schedule_repository import WorkScheduleRepository
 from app.services.attendance_service import AttendanceService
 
@@ -42,6 +43,7 @@ def get_attendance_service(
         repo=AttendanceRepository(db),
         employee_schedule_repo=EmployeeWorkScheduleRepository(db),
         work_schedule_repo=WorkScheduleRepository(db),
+        holiday_repo=HolidayCalendarRepository(db),
     )
 
 
