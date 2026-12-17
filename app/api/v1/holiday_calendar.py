@@ -27,11 +27,7 @@ def get_holiday_calendar_service(
     return HolidayCalendarService(HolidayCalendarRepository(db))
 
 
-@router.get(
-    "",
-    response_model=ApiResponse[list[HolidayCalendarResponse]],
-    dependencies=[Depends(require_permission("holiday_calendar.read"))],
-)
+@router.get("", response_model=ApiResponse[list[HolidayCalendarResponse]], dependencies=[Depends(require_permission("holiday_calendar.read"))])
 async def list_holidays(
     skip: int = Query(default=0, ge=0),
     limit: int = Query(default=100, ge=1, le=500),
@@ -59,11 +55,7 @@ async def list_holidays(
     )
 
 
-@router.get(
-    "/khmer-presets",
-    response_model=ApiResponse[list[HolidayPresetItem]],
-    dependencies=[Depends(require_permission("holiday_calendar.read"))],
-)
+@router.get("/khmer-presets", response_model=ApiResponse[list[HolidayPresetItem]], dependencies=[Depends(require_permission("holiday_calendar.read"))])
 async def list_khmer_holiday_presets(
     year: int = Query(default=2026, ge=2000, le=2100),
     service: HolidayCalendarService = Depends(get_holiday_calendar_service),
@@ -75,11 +67,7 @@ async def list_khmer_holiday_presets(
     )
 
 
-@router.post(
-    "/import-khmer",
-    response_model=ApiResponse[list[HolidayCalendarResponse]],
-    status_code=status.HTTP_201_CREATED,
-)
+@router.post("/import-khmer", response_model=ApiResponse[list[HolidayCalendarResponse]], status_code=status.HTTP_201_CREATED)
 async def import_khmer_holidays(
     year: int = Query(default=2026, ge=2000, le=2100),
     token: TokenPayload = Depends(require_permission("holiday_calendar.create")),
@@ -97,11 +85,7 @@ async def import_khmer_holidays(
     )
 
 
-@router.get(
-    "/check",
-    response_model=ApiResponse[HolidayCalendarResponse | None],
-    dependencies=[Depends(require_permission("holiday_calendar.read"))],
-)
+@router.get("/check", response_model=ApiResponse[HolidayCalendarResponse | None], dependencies=[Depends(require_permission("holiday_calendar.read"))])
 async def check_holiday_for_date(
     target_date: date = Query(...),
     branch_id: UUID | None = Query(default=None),
@@ -119,11 +103,7 @@ async def check_holiday_for_date(
     )
 
 
-@router.get(
-    "/{holiday_id}",
-    response_model=ApiResponse[HolidayCalendarResponse],
-    dependencies=[Depends(require_permission("holiday_calendar.read"))],
-)
+@router.get("/{holiday_id}", response_model=ApiResponse[HolidayCalendarResponse], dependencies=[Depends(require_permission("holiday_calendar.read"))])
 async def get_holiday(
     holiday_id: UUID,
     _: TokenPayload = Depends(get_current_token),
@@ -136,11 +116,7 @@ async def get_holiday(
     )
 
 
-@router.post(
-    "",
-    response_model=ApiResponse[HolidayCalendarResponse],
-    status_code=status.HTTP_201_CREATED,
-)
+@router.post("", response_model=ApiResponse[HolidayCalendarResponse], status_code=status.HTTP_201_CREATED)
 async def create_holiday(
     payload: HolidayCalendarCreateRequest,
     token: TokenPayload = Depends(require_permission("holiday_calendar.create")),
@@ -158,11 +134,7 @@ async def create_holiday(
     )
 
 
-@router.patch(
-    "/{holiday_id}",
-    response_model=ApiResponse[HolidayCalendarResponse],
-    dependencies=[Depends(require_permission("holiday_calendar.update"))],
-)
+@router.patch("/{holiday_id}", response_model=ApiResponse[HolidayCalendarResponse], dependencies=[Depends(require_permission("holiday_calendar.update"))])
 async def update_holiday(
     holiday_id: UUID,
     payload: HolidayCalendarUpdateRequest,
@@ -175,11 +147,7 @@ async def update_holiday(
     )
 
 
-@router.delete(
-    "/{holiday_id}",
-    status_code=status.HTTP_204_NO_CONTENT,
-    dependencies=[Depends(require_permission("holiday_calendar.delete"))],
-)
+@router.delete("/{holiday_id}", status_code=status.HTTP_204_NO_CONTENT, dependencies=[Depends(require_permission("holiday_calendar.delete"))])
 async def delete_holiday(
     holiday_id: UUID,
     service: HolidayCalendarService = Depends(get_holiday_calendar_service),
