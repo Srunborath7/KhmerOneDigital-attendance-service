@@ -5,6 +5,7 @@ from app.api.v1 import (
     employee_work_schedule,
     event,
     holiday_calendar,
+    leave_request,
     work_schedule,
 )
 
@@ -15,6 +16,8 @@ router.include_router(attendance.router)
 router.include_router(holiday_calendar.router)
 router.include_router(event.router)
 router.include_router(event.type_router)
+router.include_router(leave_request.router)
+router.include_router(leave_request.type_router)
 
 __all__ = [
     "router",
@@ -23,4 +26,5 @@ __all__ = [
     "attendance",
     "holiday_calendar",
     "event",
+    "leave_request",
 ]

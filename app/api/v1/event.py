@@ -34,14 +34,8 @@ def get_event_type_service(db: AsyncSession = Depends(get_db)) -> EventTypeServi
     return EventTypeService(EventTypeRepository(db))
 
 
-# --- Event Types ---
-
-
-@type_router.get(
-    "",
-    response_model=ApiResponse[list[EventTypeResponse]],
-    dependencies=[Depends(require_permission("event_type.read"))],
-)
+#Event Types
+@type_router.get("", response_model=ApiResponse[list[EventTypeResponse]], dependencies=[Depends(require_permission("event_type.read"))])
 async def list_event_types(
     skip: int = Query(default=0, ge=0),
     limit: int = Query(default=100, ge=1, le=500),
@@ -61,11 +55,7 @@ async def list_event_types(
     )
 
 
-@type_router.get(
-    "/{event_type_id}",
-    response_model=ApiResponse[EventTypeResponse],
-    dependencies=[Depends(require_permission("event_type.read"))],
-)
+@type_router.get("/{event_type_id}", response_model=ApiResponse[EventTypeResponse], dependencies=[Depends(require_permission("event_type.read"))])
 async def get_event_type(
     event_type_id: UUID,
     _: TokenPayload = Depends(get_current_token),
@@ -78,11 +68,7 @@ async def get_event_type(
     )
 
 
-@type_router.post(
-    "",
-    response_model=ApiResponse[EventTypeResponse],
-    status_code=status.HTTP_201_CREATED,
-)
+@type_router.post("", response_model=ApiResponse[EventTypeResponse], status_code=status.HTTP_201_CREATED)
 async def create_event_type(
     payload: EventTypeCreateRequest,
     token: TokenPayload = Depends(require_permission("event_type.create")),
@@ -100,11 +86,7 @@ async def create_event_type(
     )
 
 
-@type_router.patch(
-    "/{event_type_id}",
-    response_model=ApiResponse[EventTypeResponse],
-    dependencies=[Depends(require_permission("event_type.update"))],
-)
+@type_router.patch("/{event_type_id}", response_model=ApiResponse[EventTypeResponse], dependencies=[Depends(require_permission("event_type.update"))])
 async def update_event_type(
     event_type_id: UUID,
     payload: EventTypeUpdateRequest,
@@ -117,11 +99,7 @@ async def update_event_type(
     )
 
 
-@type_router.delete(
-    "/{event_type_id}",
-    status_code=status.HTTP_204_NO_CONTENT,
-    dependencies=[Depends(require_permission("event_type.delete"))],
-)
+@type_router.delete("/{event_type_id}", status_code=status.HTTP_204_NO_CONTENT, dependencies=[Depends(require_permission("event_type.delete"))])
 async def delete_event_type(
     event_type_id: UUID,
     service: EventTypeService = Depends(get_event_type_service),
@@ -129,14 +107,8 @@ async def delete_event_type(
     await service.delete_event_type(event_type_id)
 
 
-# --- Events ---
-
-
-@router.get(
-    "",
-    response_model=ApiResponse[list[EventResponse]],
-    dependencies=[Depends(require_permission("event.read"))],
-)
+#Events
+@router.get("", response_model=ApiResponse[list[EventResponse]], dependencies=[Depends(require_permission("event.read"))])
 async def list_events(
     skip: int = Query(default=0, ge=0),
     limit: int = Query(default=100, ge=1, le=500),
@@ -166,11 +138,7 @@ async def list_events(
     )
 
 
-@router.get(
-    "/{event_id}",
-    response_model=ApiResponse[EventResponse],
-    dependencies=[Depends(require_permission("event.read"))],
-)
+@router.get("/{event_id}", response_model=ApiResponse[EventResponse], dependencies=[Depends(require_permission("event.read"))])
 async def get_event(
     event_id: UUID,
     _: TokenPayload = Depends(get_current_token),
@@ -183,11 +151,7 @@ async def get_event(
     )
 
 
-@router.post(
-    "",
-    response_model=ApiResponse[EventResponse],
-    status_code=status.HTTP_201_CREATED,
-)
+@router.post("", response_model=ApiResponse[EventResponse], status_code=status.HTTP_201_CREATED)
 async def create_event(
     payload: EventCreateRequest,
     token: TokenPayload = Depends(require_permission("event.create")),
@@ -205,11 +169,7 @@ async def create_event(
     )
 
 
-@router.patch(
-    "/{event_id}",
-    response_model=ApiResponse[EventResponse],
-    dependencies=[Depends(require_permission("event.update"))],
-)
+@router.patch("/{event_id}", response_model=ApiResponse[EventResponse], dependencies=[Depends(require_permission("event.update"))])
 async def update_event(
     event_id: UUID,
     payload: EventUpdateRequest,
@@ -222,11 +182,7 @@ async def update_event(
     )
 
 
-@router.delete(
-    "/{event_id}",
-    status_code=status.HTTP_204_NO_CONTENT,
-    dependencies=[Depends(require_permission("event.delete"))],
-)
+@router.delete("/{event_id}", status_code=status.HTTP_204_NO_CONTENT, dependencies=[Depends(require_permission("event.delete"))])
 async def delete_event(
     event_id: UUID,
     service: EventService = Depends(get_event_service),
