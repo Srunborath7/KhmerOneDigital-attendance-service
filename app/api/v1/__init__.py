@@ -3,6 +3,7 @@ from fastapi import APIRouter
 from app.api.v1 import (
     attendance,
     employee_work_schedule,
+    event,
     holiday_calendar,
     work_schedule,
 )
@@ -12,6 +13,8 @@ router.include_router(work_schedule.router)
 router.include_router(employee_work_schedule.router)
 router.include_router(attendance.router)
 router.include_router(holiday_calendar.router)
+router.include_router(event.router)
+router.include_router(event.type_router)
 
 __all__ = [
     "router",
@@ -19,4 +22,5 @@ __all__ = [
     "employee_work_schedule",
     "attendance",
     "holiday_calendar",
+    "event",
 ]

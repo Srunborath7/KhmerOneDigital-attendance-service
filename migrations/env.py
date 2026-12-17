@@ -15,6 +15,7 @@ from app.core.config import settings  # noqa: E402
 from app.core.database import Base  # noqa: E402
 import app.domain.attendance.model  # noqa: F401, E402
 import app.domain.employee_work_schedule.model  # noqa: F401, E402
+import app.domain.event.model  # noqa: F401, E402
 import app.domain.holiday_calendar.model  # noqa: F401, E402
 import app.domain.work_schedule.model  # noqa: F401, E402
 
