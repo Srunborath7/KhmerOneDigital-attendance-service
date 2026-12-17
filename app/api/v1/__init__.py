@@ -2,6 +2,7 @@ from fastapi import APIRouter
 
 from app.api.v1 import (
     attendance,
+    attendance_setting,
     check_in_location,
     employee_work_schedule,
     event,
@@ -20,6 +21,7 @@ router.include_router(event.type_router)
 router.include_router(leave_request.router)
 router.include_router(leave_request.type_router)
 router.include_router(check_in_location.router)
+router.include_router(attendance_setting.router)
 
 __all__ = [
     "router",
@@ -30,4 +32,5 @@ __all__ = [
     "event",
     "leave_request",
     "check_in_location",
+    "attendance_setting",
 ]
