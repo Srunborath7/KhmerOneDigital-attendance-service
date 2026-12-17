@@ -50,3 +50,13 @@ class HolidayCalendarResponse(BaseModel):
     company_code: str | None = None
     created_at: datetime
     updated_at: datetime
+
+
+class HolidayPresetItem(BaseModel):
+    """Preset Cambodia holiday entry returned by the Khmer presets endpoint."""
+
+    name: str
+    holiday_date: date
+    holiday_type: HolidayType = HolidayType.PUBLIC
+    is_paid: bool = True
+    is_recurring: bool = False
