@@ -14,6 +14,7 @@ if config.config_file_name is not None:
 from app.core.config import settings  # noqa: E402
 from app.core.database import Base  # noqa: E402
 import app.domain.attendance.model  # noqa: F401, E402
+import app.domain.setting.model  # noqa: F401, E402
 import app.domain.check_in_location.model  # noqa: F401, E402
 import app.domain.employee_work_schedule.model  # noqa: F401, E402
 import app.domain.event.model  # noqa: F401, E402
