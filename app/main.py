@@ -1,12 +1,13 @@
 from contextlib import asynccontextmanager
 
-from fastapi import Depends, FastAPI
+from fastapi import Depends, FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 
 import app.domain  # noqa: F401
 from app.api.v1 import router as v1_router
 from app.core.config import settings
 from app.core.database import close_db, init_db
+from app.core.lib.translate import reset_lang, resolve_lang, set_lang
 from app.core.security import TokenPayload, get_current_token
 
 
@@ -28,6 +29,19 @@ async def lifespan(_: FastAPI):
 
 
 app = FastAPI(title=settings.APP_NAME, lifespan=lifespan)
+
+
+@app.middleware("http")
+async def language_middleware(request: Request, call_next):
+    lang_header = request.headers.get("X-Language") or request.headers.get(
+        "Accept-Language"
+    )
+    token = set_lang(resolve_lang(lang_header))
+    try:
+        return await call_next(request)
+    finally:
+        reset_lang(token)
+
 
 app.add_middleware(
     CORSMiddleware,

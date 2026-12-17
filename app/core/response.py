@@ -2,6 +2,8 @@ from typing import Any, Generic, TypeVar
 
 from pydantic import BaseModel
 
+from app.core.lib.translate import translate_message
+
 T = TypeVar("T")
 
 
@@ -34,7 +36,7 @@ class ErrorResponse(BaseModel):
 
 def success_response(data: T | None = None, message: str = "Success") -> ApiResponse[T]:
     """Build a standard success response."""
-    return ApiResponse(success=True, message=message, data=data)
+    return ApiResponse(success=True, message=translate_message(message), data=data)
 
 
 def paginated_response(
@@ -47,7 +49,7 @@ def paginated_response(
     """Build a standard paginated response."""
     return PaginatedResponse(
         success=True,
-        message=message,
+        message=translate_message(message),
         data=data,
         total=total,
         skip=skip,
