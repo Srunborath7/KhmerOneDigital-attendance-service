@@ -605,6 +605,77 @@ translations: dict[str, list[str]] = {
         "ត្រូវតែបើកការទាមទារ GPS នៅពេលបើកការកំណត់ព្រំដែនទីតាំង។",
         "启用地理围栏时必须启用 GPS 要求。",
     ],
+    # Overtime Requests
+    "Overtime requests retrieved successfully.": [
+        "Overtime requests retrieved successfully.",
+        "ទទួលបានសំណើថែមម៉ោងដោយជោគជ័យ។",
+        "成功获取加班申请列表。",
+    ],
+    "Overtime request retrieved successfully.": [
+        "Overtime request retrieved successfully.",
+        "ទទួលបានសំណើថែមម៉ោងដោយជោគជ័យ។",
+        "成功获取加班申请。",
+    ],
+    "Overtime request submitted successfully.": [
+        "Overtime request submitted successfully.",
+        "ដាក់សំណើថែមម៉ោងដោយជោគជ័យ។",
+        "加班申请提交成功。",
+    ],
+    "Overtime request updated successfully.": [
+        "Overtime request updated successfully.",
+        "ធ្វើបច្ចុប្បន្នភាពសំណើថែមម៉ោងដោយជោគជ័យ។",
+        "成功更新加班申请。",
+    ],
+    "Overtime request approved successfully.": [
+        "Overtime request approved successfully.",
+        "អនុម័តសំណើថែមម៉ោងដោយជោគជ័យ។",
+        "已批准加班申请。",
+    ],
+    "Overtime request rejected successfully.": [
+        "Overtime request rejected successfully.",
+        "បដិសេធសំណើថែមម៉ោងដោយជោគជ័យ។",
+        "已拒绝加班申请。",
+    ],
+    "Overtime request cancelled successfully.": [
+        "Overtime request cancelled successfully.",
+        "បោះបង់សំណើថែមម៉ោងដោយជោគជ័យ។",
+        "已取消加班申请。",
+    ],
+    "Overtime request deleted successfully.": [
+        "Overtime request deleted successfully.",
+        "លុបសំណើថែមម៉ោងដោយជោគជ័យ។",
+        "成功删除加班申请。",
+    ],
+    "Overtime request not found.": [
+        "Overtime request not found.",
+        "រកមិនឃើញសំណើថែមម៉ោងទេ។",
+        "未找到加班申请。",
+    ],
+    "Employee already has a pending or approved overtime request for this time range.": [
+        "Employee already has a pending or approved overtime request for this time range.",
+        "បុគ្គលិកមានសំណើថែមម៉ោងកំពុងរង់ចាំ ឬបានអនុម័តសម្រាប់ចន្លោះម៉ោងនេះរួចហើយ។",
+        "员工在该时间段已有待审批或已批准的加班申请。",
+    ],
+    "Only pending overtime requests can be updated.": [
+        "Only pending overtime requests can be updated.",
+        "មានតែសំណើថែមម៉ោងដែលកំពុងរង់ចាំប៉ុណ្ណោះដែលអាចធ្វើបច្ចុប្បន្នភាពបាន។",
+        "仅待审批的加班申请可更新。",
+    ],
+    "Only pending overtime requests can be approved or rejected.": [
+        "Only pending overtime requests can be approved or rejected.",
+        "មានតែសំណើថែមម៉ោងដែលកំពុងរង់ចាំប៉ុណ្ណោះដែលអាចអនុម័ត ឬបដិសេធបាន។",
+        "仅待审批的加班申请可批准或拒绝。",
+    ],
+    "Only pending or approved overtime requests can be cancelled.": [
+        "Only pending or approved overtime requests can be cancelled.",
+        "មានតែសំណើថែមម៉ោងដែលកំពុងរង់ចាំ ឬបានអនុម័តប៉ុណ្ណោះដែលអាចបោះបង់បាន។",
+        "仅待审批或已批准的加班申请可取消。",
+    ],
+    "end_time must be after start_time.": [
+        "end_time must be after start_time.",
+        "ម៉ោងបញ្ចប់ត្រូវតែក្រោយម៉ោងចាប់ផ្តើម។",
+        "结束时间必须晚于开始时间。",
+    ],
 }
 
 
