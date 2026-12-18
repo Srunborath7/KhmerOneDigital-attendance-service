@@ -8,6 +8,7 @@ from app.api.v1 import (
     event,
     holiday_calendar,
     leave_request,
+    overtime_request,
     work_schedule,
 )
 
@@ -22,6 +23,7 @@ router.include_router(leave_request.router)
 router.include_router(leave_request.type_router)
 router.include_router(check_in_location.router)
 router.include_router(attendance_setting.router)
+router.include_router(overtime_request.router)
 
 __all__ = [
     "router",
@@ -33,4 +35,5 @@ __all__ = [
     "leave_request",
     "check_in_location",
     "attendance_setting",
+    "overtime_request",
 ]

@@ -5,4 +5,5 @@ import app.domain.employee_work_schedule.model  # noqa: F401
 import app.domain.event.model  # noqa: F401
 import app.domain.holiday_calendar.model  # noqa: F401
 import app.domain.leave_request.model  # noqa: F401
+import app.domain.overtime_request.model  # noqa: F401
 import app.domain.work_schedule.model  # noqa: F401
